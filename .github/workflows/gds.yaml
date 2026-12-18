@@ -27,13 +27,11 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Free Disk Space (Ubuntu)
-        uses: jlumbroso/free-disk-space@main
-        with:
-          large-packages: false
-          docker-images: false
-          swap-storage: false
-          android: false
+      - name: Free disk space
+        run: |
+          df -h /
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup
+          df -h /
 
       - name: setup python
         uses: actions/setup-python@v7
