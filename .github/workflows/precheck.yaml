@@ -11,11 +11,11 @@ jobs:
     env:
       PYTHONIOENCODING: utf-8
       PDK_ROOT: /home/runner/pdk
-      KLAYOUT_VERSION: 0.29.12
-      MAGIC_VERSION: 8.3.471
+      KLAYOUT_VERSION: 0.30.12
+      MAGIC_VERSION: 8.3.715
       GOLDEN_CARAVEL: ${{ github.workspace }}/caravel
 
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - name: checkout repo
         uses: actions/checkout@v7
@@ -25,11 +25,16 @@ jobs:
       - name: Load LibreLane environment variables
         run: cat .github/config/librelane.txt | tee -a $GITHUB_ENV
 
+      - name: setup python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+
       - name: Install KLayout
         run: |
-          wget https://github.com/TinyTapeout/klayout/releases/download/v${KLAYOUT_VERSION}/klayout_${KLAYOUT_VERSION}-1_amd64.deb
+          wget https://github.com/TinyTapeout/klayout/releases/download/v${KLAYOUT_VERSION}/klayout_${KLAYOUT_VERSION}-1_ubuntu26.04_amd64.deb
           sudo apt-get update
-          sudo apt-get install -y ./klayout_${KLAYOUT_VERSION}-1_amd64.deb
+          sudo apt-get install -y ./klayout_${KLAYOUT_VERSION}-1_ubuntu26.04_amd64.deb
           pip install klayout==${KLAYOUT_VERSION}
 
       - name: Install magic VLSI
@@ -61,7 +66,7 @@ jobs:
         run: make -C ${{ env.GOLDEN_CARAVEL }} uncompress
 
       - name: Download artifact (run id = ${{ github.event.workflow_run.id }})
-        uses: dawidd6/action-download-artifact@v24
+        uses: dawidd6/action-download-artifact@d63b86af1b34672e53c440b1b83979861906bad7 # v24
         id: download_artifact
         with:
           workflow: gds.yaml
@@ -89,15 +94,15 @@ jobs:
     env:
       USER_ID: 5454
       PROJECT: caravel_openframe
-      KLAYOUT_VERSION: 0.29.12
-      MAGIC_VERSION: 8.3.471
+      KLAYOUT_VERSION: 0.30.12
+      MAGIC_VERSION: 8.3.715
       PDK: sky130A
       PDK_ROOT: ${{ github.workspace }}/pdk
       SKY130_PDK_VERSION: 0fe599b2afb6708d281543108caf8310912f54af
       CARAVEL_ROOT: ${{ github.workspace }}/caravel
       DRC_ROOT: ${{ github.workspace }}/sky130_tapeout_drc
 
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - name: checkout repo
         uses: actions/checkout@v7
@@ -105,7 +110,7 @@ jobs:
           submodules: recursive
 
       - name: Free Disk Space (Ubuntu)
-        uses: jlumbroso/free-disk-space@main
+        uses: jlumbroso/free-disk-space@cf1e78c50ca91e757bab3edc229027eebfc07871 # main (2026-11-04)
 
       - name: Checkout Caravel
         uses: actions/checkout@v7
@@ -113,11 +118,16 @@ jobs:
           repository: chipfoundry/caravel
           path: ${{ env.CARAVEL_ROOT }}
 
+      - name: setup python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+
       - name: Install KLayout
         run: |
-          wget https://github.com/TinyTapeout/klayout/releases/download/v${KLAYOUT_VERSION}/klayout_${KLAYOUT_VERSION}-1_amd64.deb
+          wget https://github.com/TinyTapeout/klayout/releases/download/v${KLAYOUT_VERSION}/klayout_${KLAYOUT_VERSION}-1_ubuntu26.04_amd64.deb
           sudo apt-get update
-          sudo apt-get install -y ./klayout_${KLAYOUT_VERSION}-1_amd64.deb
+          sudo apt-get install -y ./klayout_${KLAYOUT_VERSION}-1_ubuntu26.04_amd64.deb
           pip install klayout==${KLAYOUT_VERSION}
 
       - name: Install magic VLSI
@@ -137,7 +147,7 @@ jobs:
           pdk_root: ${{ env.PDK_ROOT }}
 
       - name: Download artifact (run id = ${{ github.event.workflow_run.id }})
-        uses: dawidd6/action-download-artifact@v24
+        uses: dawidd6/action-download-artifact@d63b86af1b34672e53c440b1b83979861906bad7 # v24
         id: download_artifact
         with:
           workflow: gds.yaml

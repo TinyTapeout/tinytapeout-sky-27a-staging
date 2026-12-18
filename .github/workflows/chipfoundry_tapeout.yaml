@@ -9,11 +9,11 @@ jobs:
       CHIPFOUNDRY_PROJECT_NAME: ${{ vars.CHIPFOUNDRY_PROJECT_NAME }}
       CHIPFOUNDRY_SFTP_USERNAME: ${{ vars.CHIPFOUNDRY_SFTP_USERNAME }}
       CHIPFOUNDRY_PLATFORM_PROJECT_ID: ${{ vars.CHIPFOUNDRY_PLATFORM_PROJECT_ID }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
 
     steps:
       - name: Download artifact
-        uses: dawidd6/action-download-artifact@v24
+        uses: dawidd6/action-download-artifact@d63b86af1b34672e53c440b1b83979861906bad7 # v24
         id: download_artifact
         with:
           workflow: gds.yaml

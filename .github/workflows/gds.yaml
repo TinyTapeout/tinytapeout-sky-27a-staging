@@ -20,7 +20,7 @@ jobs:
       # Uncomment the following line to build only the specified projects:
       #TT_ONLY_PROJECTS: tt_um_chip_rom,tt_um_factory_test
 
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - name: checkout repo
         uses: actions/checkout@v7
@@ -66,7 +66,7 @@ jobs:
           ref: '3.0.14'
 
       - name: Install Nix and configure FOSSi cache
-        uses: cachix/install-nix-action@v31
+        uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31.11.5
         with:
           extra_nix_config: |
             extra-substituters = https://nix-cache.fossi-foundation.org
