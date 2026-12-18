@@ -21,6 +21,7 @@ datasheet_config:
     - {id: TT_POCA_01_H, rotate: -90deg}
     - {id: TT_POCA_01_I, rotate: 90deg}
 
-  include:
-    - docs/chip_map.typ
-    - docs/funding.typ
+  # Until the chip is built (renders and funding are added at tapeout):
+  # include:
+  #   - docs/chip_map.typ
+  #   - docs/funding.typ
