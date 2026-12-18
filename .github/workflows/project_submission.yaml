@@ -69,7 +69,7 @@ jobs:
       - name: Install Nix
         uses: rikhuijzer/cache-install@50abeb521fce724fa02aa370a9a4b4ebf4fbbe79 # v1.1.4
         with:
-          key: nix-${{ hashFiles('precheck/default.nix') }}
+          key: nix-${{ hashFiles('tt/precheck/default.nix') }}
           nix_file: 'tt/precheck/default.nix'
 
       - name: Build Nix packages
